@@ -1,6 +1,7 @@
 'use client';
 
 import { tinaField } from '../tina/editable';
+import SponsorshipContacts from './SponsorshipContacts';
 
 export default function FooterClient({ contacts, tournament, site, showTournament }) {
   const addressParts = tournament.address.split(', ');
@@ -26,14 +27,7 @@ export default function FooterClient({ contacts, tournament, site, showTournamen
               <br />
             </>
           )}
-          Sponsorship —{' '}
-          <span data-tina-field={tinaField(contacts?.sponsorship?.[0], 'name')}>{contacts.sponsorship[0].name}</span>
-          {' '}&amp;{' '}
-          <span data-tina-field={tinaField(contacts?.sponsorship?.[1], 'name')}>{contacts.sponsorship[1].name}</span>
-          <br />
-          <a data-tina-field={tinaField(contacts?.sponsorship?.[0], 'email')} href={`mailto:${contacts.sponsorship[0].email}`}>{contacts.sponsorship[0].email}</a>
-          {' · '}
-          <a data-tina-field={tinaField(contacts?.sponsorship?.[1], 'email')} href={`mailto:${contacts.sponsorship[1].email}`}>{contacts.sponsorship[1].email}</a>
+          <SponsorshipContacts contacts={contacts} label="Sponsorship —" />
         </div>
         {showTournament && (
           <div className="footer-col">

@@ -1,11 +1,11 @@
 'use client';
 
 import { tinaField } from '../tina/editable';
+import SponsorshipContacts from './SponsorshipContacts';
 
 export default function SponsorCTAClient({ site, sponsorBenefits, contacts, forms }) {
   const cta = site.sponsor_cta;
   const benefits = sponsorBenefits.items;
-  const sponsorship = contacts.sponsorship;
 
   return (
     <div id="sponsor" className="section section--light">
@@ -26,14 +26,7 @@ export default function SponsorCTAClient({ site, sponsorBenefits, contacts, form
             ))}
           </div>
           <p className="sponsor-note">
-            Questions? Contact{' '}
-            <span data-tina-field={tinaField(sponsorship?.[0], 'name')}>{sponsorship[0].name}</span>
-            {' '}&amp;{' '}
-            <span data-tina-field={tinaField(sponsorship?.[1], 'name')}>{sponsorship[1].name}</span>
-            <br />
-            <a data-tina-field={tinaField(sponsorship?.[0], 'email')} href={`mailto:${sponsorship[0].email}`}>{sponsorship[0].email}</a>
-            {' · '}
-            <a data-tina-field={tinaField(sponsorship?.[1], 'email')} href={`mailto:${sponsorship[1].email}`}>{sponsorship[1].email}</a>
+            <SponsorshipContacts contacts={contacts} label="Questions? Contact" />
           </p>
         </div>
         <div className="sponsor-form-box">
