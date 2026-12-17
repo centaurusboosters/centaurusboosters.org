@@ -1,0 +1,52 @@
+.campaign {
+  --ice: #f3f5fb;
+  --gold: #f5d28d;
+  --line: #839bd344;
+  --panel: #0f2047;
+  --red-panel: #a51b2e;
+  min-height: 100dvh;
+  background: radial-gradient(ellipse at 82% 6%, #273f7c 0%, transparent 39%), var(--color-navy);
+  color: var(--ice);
+  padding: 0 clamp(16px, 5vw, 68px);
+}
+.shell { max-width: 1040px; margin: 0 auto; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 21px 0; border-bottom: 1px solid var(--line); }
+.top a, .story a { color: inherit; text-underline-offset: .22em; font-weight: 700; }
+.tag { border: 1px solid var(--line); border-radius: 40px; padding: 6px 11px; color: var(--gold); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; }
+.hero { padding: clamp(38px, 7vw, 78px) 0 clamp(24px, 5vw, 45px); }
+.kicker, .storyKicker { color: var(--gold); font-size: .8rem; line-height: 1.45; font-weight: 800; text-transform: uppercase; letter-spacing: .13em; }
+.kicker span { margin-inline: 3px; }
+.hero h1, .story h2 { font-family: var(--font-display); font-weight: 400; }
+.hero h1 { margin: .1em 0; font-size: clamp(3.2rem, 9vw, 7.25rem); text-transform: uppercase; line-height: .99; letter-spacing: .015em; }
+.hero h1 span { color: var(--gold); }
+.hero p { margin: 16px 0 0; color: var(--color-text-nav); line-height: 1.55; max-width: 52ch; font-size: clamp(1rem, 2vw, 1.15rem); }
+.controls { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 12px; }
+.controls p { margin: 0; color: var(--color-text-nav); font-size: .92rem; }
+.controls strong { color: var(--ice); }
+.controls label { display: inline-flex; align-items: center; gap: 8px; font-size: .85rem; }
+.controls select { min-height: 44px; padding: 6px 10px; color: var(--ice); background: var(--panel); border: 1px solid var(--line); border-radius: 5px; color-scheme: dark; font: inherit; }
+.doors { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(7px, 1.25vw, 14px); padding: 0; margin: 0; list-style: none; }
+.door { display: flex; flex-direction: column; justify-content: space-between; align-items: stretch; text-align: left; padding: clamp(8px, 1.5vw, 16px); gap: 12px; min-height: 104px; height: 100%; width: 100%; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ice); font: inherit; cursor: pointer; }
+.door:not(:disabled):hover { border-color: var(--gold); }
+.door[aria-pressed="true"] { background: var(--red-panel); border-color: var(--gold); }
+.door:disabled { background: var(--color-navy-dark); color: var(--color-text-dim); cursor: default; }
+.doorTop { display: flex; justify-content: space-between; align-items: center; gap: 4px; color: var(--gold); font-size: .7rem; font-weight: 800; letter-spacing: .06em; white-space: nowrap; }
+.door:disabled .doorTop { color: var(--color-text-dim); }
+.doorTop svg { width: 20px; height: 20px; flex: none; }
+.doorLabel { font-weight: 800; font-size: clamp(.78rem, 1.55vw, .94rem); line-height: 1.15; }
+.door:focus-visible, .top a:focus-visible, .story a:focus-visible, .controls select:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.story { display: grid; grid-template-columns: auto 1fr; gap: clamp(18px, 4vw, 42px); min-height: 220px; align-items: start; margin-top: clamp(14px, 2.5vw, 25px); padding: clamp(18px, 3.8vw, 36px); background: var(--ice); color: var(--color-navy); border-radius: 8px; border-left: 6px solid var(--color-red); }
+.storyNumber { font: clamp(2rem, 8vw, 6.8rem)/1 var(--font-display); color: var(--red-panel); }
+.storyKicker { color: var(--red-panel); margin: 0 0 8px; font-size: .73rem; }
+.story h2 { margin: 0; font-size: clamp(1.55rem, 3.9vw, 2.8rem); line-height: 1.12; }
+.storyText > p:not(.storyKicker) { margin: .75em 0; line-height: 1.55; max-width: 66ch; }
+.story a { display: inline-block; margin-top: 4px; color: var(--color-kicker-light); }
+.story a:focus-visible { outline-color: var(--color-kicker-light); }
+.footer { padding: 20px 0 26px; color: var(--color-text-nav); font-size: .85rem; }
+.footer span { color: var(--gold); margin-left: 6px; }
+@media (max-width: 730px) { .doors { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 500px) {
+  .doors { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .door { min-height: 77px; gap: 7px; }
+  .story { gap: 12px; padding: 18px 14px; }
+}
